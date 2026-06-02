@@ -89,6 +89,9 @@ func (s *Service) Login(ctx context.Context, req *LoginRequest) (*TokenResponse,
 
 	// Verify password
 	if err := bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(req.Password)); err != nil {
+		// Log debug info for failed password comparisons to aid troubleshooting.
+		// Do NOT log plaintext passwords.
+		s.logger.Debug().Err(err).Str("user_email", user.Email).Str("user_id", user.ID.String()).Msg("password comparison failed")
 		return nil, nil, fmt.Errorf("invalid credentials")
 	}
 

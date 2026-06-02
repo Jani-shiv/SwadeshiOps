@@ -1,0 +1,4 @@
+# Code owners for critical paths
+/.github/ @swadeshiops/maintainers
+/cmd/ @swadeshiops/backend
+/web/ @swadeshiops/frontend
