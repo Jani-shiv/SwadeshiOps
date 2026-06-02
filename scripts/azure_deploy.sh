@@ -55,15 +55,8 @@ JWT_REFRESH_TTL=168h
 # Encryption
 ENCRYPTION_KEY=$(openssl rand -hex 16)
 
-# Supabase (USER ACTION REQUIRED)
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_JWT_SECRET=your-jwt-secret
-
 # Frontend
 CORS_ORIGINS=*
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key
 EOF
 fi
 
@@ -73,4 +66,3 @@ docker compose pull
 docker compose up -d --build
 
 echo "Deployment complete! SwadeshiOps is running."
-echo "Note: You must edit $DEPLOY_DIR/.env with your Supabase keys and restart with 'docker compose up -d'."
