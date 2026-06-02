@@ -32,8 +32,15 @@ export default function LoginPage() {
         navigate('/');
       }
     } catch (err: unknown) {
-      const errorObj = err as Error;
-      setError(errorObj.message || 'Something went wrong. Please check your credentials and try again.');
+      // Try to extract server error message from Axios / API response
+      const anyErr = err as any;
+      let message = 'Something went wrong. Please check your credentials and try again.';
+      if (anyErr?.response?.data?.error?.message) {
+        message = anyErr.response.data.error.message;
+      } else if (anyErr?.message) {
+        message = anyErr.message;
+      }
+      setError(message);
     } finally {
       setLoading(false);
     }

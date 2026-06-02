@@ -34,6 +34,9 @@ api.interceptors.response.use(
 export const authAPI = {
   login: async (email: string, password: string) => {
     const { data } = await api.post<APIResponse<LoginResponse>>('/auth/login', { email, password });
+    if (!data.success) {
+      throw new Error(data.error?.message || 'Login failed');
+    }
     if (data.data) {
       localStorage.setItem('access_token', data.data.tokens.access_token);
       localStorage.setItem('refresh_token', data.data.tokens.refresh_token);
@@ -45,6 +48,9 @@ export const authAPI = {
     const { data } = await api.post<APIResponse<User>>('/auth/register', {
       email, username, password, full_name,
     });
+    if (!data.success) {
+      throw new Error(data.error?.message || 'Registration failed');
+    }
     return data;
   },
 
